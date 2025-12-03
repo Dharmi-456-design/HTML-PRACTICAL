@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 20px;
+ 
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+  <button id="min">-</button>
+  <span id="num">0</span>
+  <button id="plus">+</button>
+</div>
+
+</body>
+<script>
+ 
+  let count = localStorage.getItem("count") ? parseInt(localStorage.getItem("count")) : 0;
+  const numberDisplay = document.getElementById("num");
+
+
+  document.getElementById("plus").addEventListener("click", () => {
+    count++;
+    numberDisplay.textContent = count;
+
+  });
+
+  document.getElementById("min").addEventListener("click", () => {
+         count--; 
+    numberDisplay.textContent = count;
+   
+  });
+
+</script>
+</html>
